@@ -3,11 +3,11 @@
 @inject PortfolioNotifier Notifier
 @inject PriceSourceInfo PriceSource
 
-@* 코스피·코스닥·S&P 500·나스닥·원/달러 환율 (설계서 F-09). 대시보드 맨 위에 한 줄로 보여 준다. *@
+@* 코스피·코스닥·S&P 500·나스닥 종합·나스닥 100·원/달러 환율 (설계서 F-09). 대시보드 맨 위에 한 줄로 보여 준다. *@
 <section aria-label="@T["시장 지표"]" class="market-strip">
     @if (!PriceSource.Ready)
     {
-        <p class="market-empty">@T["KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥·원/달러 환율이 여기에 표시됩니다."]</p>
+        <p class="market-empty">@T["KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥 종합·나스닥 100·원/달러 환율이 여기에 표시됩니다."]</p>
     }
     else
     {

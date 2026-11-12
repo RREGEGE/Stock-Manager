@@ -18,7 +18,9 @@ public static class MarketIndicators
         new("KOSPI", "코스피", IndicatorKind.DomesticIndex, "0001"),
         new("KOSDAQ", "코스닥", IndicatorKind.DomesticIndex, "1001"),
         new("SPX", "S&P 500", IndicatorKind.OverseasIndex, "SPX"),
-        new("NASDAQ", "나스닥", IndicatorKind.OverseasIndex, "COMP"),
+        new("NASDAQ", "나스닥 종합", IndicatorKind.OverseasIndex, "COMP"),
+        // 나스닥 100 지수 (2026-11-12 추가). 선물(NQ)은 KIS에서 CME 시세 신청 계좌만 조회할 수 있어(EGW00550) 지수를 쓴다.
+        new("NDX", "나스닥 100", IndicatorKind.OverseasIndex, "NDX"),
         new("USDKRW", "원/달러 환율", IndicatorKind.ExchangeRate, "FX@KRW"),
     ];
 
@@ -87,6 +89,7 @@ public sealed class FakeMarketIndicatorProvider(TimeProvider? clock = null) : IM
         ["KOSDAQ"] = (870.45m, -3.21m, -0.0037m),
         ["SPX"] = (5_750.80m, 28.15m, 0.0049m),
         ["NASDAQ"] = (18_920.33m, -45.60m, -0.0024m),
+        ["NDX"] = (21_034.50m, 120.75m, 0.0058m),
         ["USDKRW"] = (1_385.50m, 2.50m, 0.0018m),
     };
 

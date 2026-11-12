@@ -75,14 +75,15 @@ public sealed partial class Loc
         ["시장 지표"] = "Market indicators",
         ["코스피"] = "KOSPI",
         ["코스닥"] = "KOSDAQ",
-        ["나스닥"] = "NASDAQ",
+        ["나스닥 종합"] = "NASDAQ Composite",
+        ["나스닥 100"] = "NASDAQ 100",
         ["원/달러 환율"] = "USD/KRW",
         ["받아오는 중"] = "Loading",
         ["상승"] = "Up",
         ["하락"] = "Down",
         ["보합"] = "Unchanged",
-        ["KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥·원/달러 환율이 여기에 표시됩니다."] =
-            "KOSPI, KOSDAQ, S&P 500, NASDAQ and USD/KRW appear here once a KIS app key is set.",
+        ["KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥 종합·나스닥 100·원/달러 환율이 여기에 표시됩니다."] =
+            "KOSPI, KOSDAQ, S&P 500, NASDAQ Composite, NASDAQ 100 and USD/KRW appear here once a KIS app key is set.",
 
         // 시세 안내
         ["현재가를 받아오지 못하고 있습니다."] = "Prices are not being received.",
