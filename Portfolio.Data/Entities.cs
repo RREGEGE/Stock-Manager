@@ -50,6 +50,8 @@ public class SymbolMaster
     public string SymbolCode { get; set; } = "";
     public string SymbolName { get; set; } = "";
     public string Market { get; set; } = "";
+    // 미국 종목의 영문 이름 (F-17). 한글 이름과 함께 검색에 쓴다. 국내 종목은 비어 있다.
+    public string? EnglishName { get; set; }
 }
 
 public class CashBalance

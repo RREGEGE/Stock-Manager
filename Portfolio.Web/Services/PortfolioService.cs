@@ -76,8 +76,9 @@ public sealed class PortfolioService(
             await dividends.GetAsync(rows.Keys.ToList(), ct));
     }
 
-    public Task<IReadOnlyList<SymbolInfo>> SearchSymbolsAsync(string? query, CancellationToken ct = default) =>
-        symbols.SearchAsync(query, 8, ct);
+    // includeUs: 미국 종목도 찾는다 (종목 검색 화면, F-17). 보유 종목 입력은 국내 종목만.
+    public Task<IReadOnlyList<SymbolInfo>> SearchSymbolsAsync(string? query, bool includeUs = false, CancellationToken ct = default) =>
+        symbols.SearchAsync(query, 8, ct, includeUs);
 
     public PriceEntry? GetPrice(string symbolCode) => priceStore.Get(symbolCode);
 
@@ -85,8 +86,8 @@ public sealed class PortfolioService(
     public Task<SymbolInfo?> FindSymbolAsync(string symbolCode, CancellationToken ct = default) =>
         symbols.FindAsync(symbolCode, ct);
 
-    public Task<StockDetail?> GetStockDetailAsync(string symbolCode, CancellationToken ct = default) =>
-        stockDetails.GetAsync(symbolCode, ct);
+    public Task<StockDetail?> GetStockDetailAsync(string symbolCode, string? market = null, CancellationToken ct = default) =>
+        stockDetails.GetAsync(symbolCode, market, ct);
 
     public bool PriceSourceReady => priceSource.Ready;
 

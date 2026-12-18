@@ -10,6 +10,10 @@ public sealed class KisSymbolMasterClient(HttpClient http)
     [
         (SymbolMasterParser.Kospi, new Uri("https://new.real.download.dws.co.kr/common/master/kospi_code.mst.zip")),
         (SymbolMasterParser.Kosdaq, new Uri("https://new.real.download.dws.co.kr/common/master/kosdaq_code.mst.zip")),
+        // 미국 (F-17): 나스닥, 뉴욕, 아멕스
+        (UsMarkets.Nasdaq, new Uri("https://new.real.download.dws.co.kr/common/master/nasmst.cod.zip")),
+        (UsMarkets.Nyse, new Uri("https://new.real.download.dws.co.kr/common/master/nysmst.cod.zip")),
+        (UsMarkets.Amex, new Uri("https://new.real.download.dws.co.kr/common/master/amsmst.cod.zip")),
     ];
 
     // 시장 하나라도 실패하면 예외를 던진다 (일부만 갱신하면 다른 시장 종목이 사라져 보일 수 있음).
@@ -19,7 +23,10 @@ public sealed class KisSymbolMasterClient(HttpClient http)
         foreach (var (market, url) in Sources)
         {
             var zipBytes = await http.GetByteArrayAsync(url, ct);
-            var symbols = SymbolMasterParser.Parse(ExtractFirstEntry(zipBytes), market);
+            var content = ExtractFirstEntry(zipBytes);
+            var symbols = UsMarkets.IsUs(market)
+                ? SymbolMasterParser.ParseUs(content).Where(s => s.Market == market).ToList()
+                : SymbolMasterParser.Parse(content, market);
             if (symbols.Count == 0)
                 throw new InvalidDataException($"{market} 종목 마스터에 종목이 없습니다.");
             all.AddRange(symbols);

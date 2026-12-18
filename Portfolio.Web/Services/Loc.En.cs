@@ -261,6 +261,16 @@ public sealed partial class Loc
         ["지급일"] = "Pay date",
         ["주당 배당금"] = "Per share",
 
+        // 미국 종목 (F-17)
+        ["미국 · {0}"] = "US · {0}",
+        ["나스닥"] = "NASDAQ",
+        ["뉴욕"] = "NYSE",
+        ["아멕스"] = "AMEX",
+        ["(약 {0})"] = "(about {0})",
+        [" · 환율 {0} 적용"] = " · at {0} per dollar",
+        ["미국 종목은 아직 보유 종목으로 추가할 수 없습니다. 검색과 시세 보기만 됩니다."] =
+            "US stocks cannot be added to holdings yet. You can only search for them and view their prices.",
+
         // 리밸런싱·추가매수
         ["추가매수"] = "Buy only",
         ["추가매수 계산"] = "Buy plan",

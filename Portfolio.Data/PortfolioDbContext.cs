@@ -40,6 +40,7 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
             e.Property(x => x.SymbolCode).HasMaxLength(12);
             e.Property(x => x.SymbolName).HasMaxLength(100);
             e.Property(x => x.Market).HasMaxLength(20);
+            e.Property(x => x.EnglishName).HasMaxLength(100);
         });
         b.Entity<AssetGroup>(e =>
         {

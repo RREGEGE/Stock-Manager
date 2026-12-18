@@ -60,6 +60,19 @@ public sealed partial class Loc
         return IsEnglish ? $"₩{trillions}T" : $"{trillions}조 원";
     }
 
+    // 미국 종목 (F-17): 달러는 두 언어 모두 "$1,234.56"
+    public string Usd(decimal value) =>
+        (value < 0 ? "-" : "") + "$" + Math.Abs(value).ToString("#,0.00", Inv);
+
+    // 미국 종목의 시가총액처럼 큰 달러: "$4.78T", "$123.4B", "$56.7M"
+    public string LargeUsd(decimal value) => value switch
+    {
+        >= 1_000_000_000_000m => "$" + Math.Round(value / 1_000_000_000_000m, 2, MidpointRounding.AwayFromZero).ToString("#,0.##", Inv) + "T",
+        >= 1_000_000_000m => "$" + Math.Round(value / 1_000_000_000m, 1, MidpointRounding.AwayFromZero).ToString("#,0.#", Inv) + "B",
+        >= 1_000_000m => "$" + Math.Round(value / 1_000_000m, 1, MidpointRounding.AwayFromZero).ToString("#,0.#", Inv) + "M",
+        _ => Usd(value),
+    };
+
     // "1,600주" / "1,600 sh"
     public string Shares(decimal count) => DisplayFormat.Number(count) + (IsEnglish ? " sh" : "주");
 

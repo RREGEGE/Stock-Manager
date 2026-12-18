@@ -20,7 +20,9 @@ public sealed class SymbolMasterRefreshService(
             try
             {
                 var updatedAt = await repository.GetUpdatedAtAsync(stoppingToken);
-                if (SymbolMasterRepository.IsRefreshDue(updatedAt, clock.GetUtcNow()))
+                // 미국 종목 목록(F-17)을 아직 받지 않았으면 7일을 기다리지 않고 바로 받는다
+                if (SymbolMasterRepository.IsRefreshDue(updatedAt, clock.GetUtcNow())
+                    || !await repository.HasUsSymbolsAsync(stoppingToken))
                 {
                     using var scope = scopeFactory.CreateScope();
                     var client = scope.ServiceProvider.GetRequiredService<KisSymbolMasterClient>();
