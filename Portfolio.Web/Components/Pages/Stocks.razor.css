@@ -22,3 +22,4 @@
 .detail-empty { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.6; }
 .mine-title { margin-bottom: 12px; }
 .dividend-sum { margin: 0 0 12px; font-size: 14px; font-weight: 600; }
+.krw { font-size: 15px; font-weight: 600; color: var(--text-muted); }

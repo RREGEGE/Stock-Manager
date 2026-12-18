@@ -19,13 +19,13 @@ public class MarketIndicatorTests
         $$$"""{"rt_cd":"0","msg_cd":"MCA00000","msg1":"정상처리 되었습니다.","output1":{"ovrs_nmix_prpr":"{{{value}}}","ovrs_nmix_prdy_vrss":"{{{change}}}","prdy_vrss_sign":"{{{sign}}}","prdy_ctrt":"{{{rate}}}","ovrs_nmix_prdy_clpr":"0","hts_kor_isnm":"가상"},"output2":[]}""";
 
     [Fact]
-    public void 표시할_지표는_코스피_코스닥_SP500_나스닥_환율_다섯_가지다()
+    public void 표시할_지표는_코스피_코스닥_SP500_나스닥_종합_나스닥_100_환율_여섯_가지다()
     {
         Assert.Equal(
-            [("코스피", "0001"), ("코스닥", "1001"), ("S&P 500", "SPX"), ("나스닥", "COMP"), ("원/달러 환율", "FX@KRW")],
+            [("코스피", "0001"), ("코스닥", "1001"), ("S&P 500", "SPX"), ("나스닥 종합", "COMP"), ("나스닥 100", "NDX"), ("원/달러 환율", "FX@KRW")],
             MarketIndicators.All.Select(s => (s.Name, s.Code)));
         Assert.Equal(2, MarketIndicators.Domestic.Count());
-        Assert.Equal(3, MarketIndicators.Overseas.Count());
+        Assert.Equal(4, MarketIndicators.Overseas.Count());
     }
 
     [Fact]
@@ -98,8 +98,8 @@ public class MarketIndicatorTests
             calls.Take(2).Select(c => (c.Query["FID_COND_MRKT_DIV_CODE"]!, c.Query["FID_INPUT_ISCD"]!)));
         Assert.All(calls.Take(2), c => Assert.Equal((KisClient.IndexPricePath, "FHPUP02100000"), (c.Path, c.TrId)));
 
-        // S&P 500·나스닥: 해외지수(N), 환율: X. 최근 일주일의 일별 시세를 요청한다.
-        Assert.Equal([("N", "SPX"), ("N", "COMP"), ("X", "FX@KRW")],
+        // S&P 500·나스닥 종합·나스닥 100: 해외지수(N), 환율: X. 최근 일주일의 일별 시세를 요청한다.
+        Assert.Equal([("N", "SPX"), ("N", "COMP"), ("N", "NDX"), ("X", "FX@KRW")],
             calls.Skip(2).Select(c => (c.Query["FID_COND_MRKT_DIV_CODE"]!, c.Query["FID_INPUT_ISCD"]!)));
         Assert.All(calls.Skip(2), c =>
         {
@@ -142,7 +142,7 @@ public class MarketIndicatorTests
         var results = await Task.WhenAll(MarketIndicators.Overseas.Select(spec => provider.GetAsync(spec)));
 
         Assert.All(results, Assert.NotNull);
-        Assert.Equal(3, sentAt.Count);
+        Assert.Equal(4, sentAt.Count);   // S&P 500, 나스닥 종합, 나스닥 100, 환율
         Assert.All(sentAt.Zip(sentAt.Skip(1)), pair =>
             Assert.True(System.Diagnostics.Stopwatch.GetElapsedTime(pair.First, pair.Second) >= TimeSpan.FromMilliseconds(180)));
     }
@@ -216,7 +216,7 @@ public class MarketIndicatorTests
         int updated = await updater.RefreshAsync(MarketIndicators.All);
 
         Assert.Equal(1, updated);
-        Assert.Equal(5, provider.Asked.Count);                 // 실패 뒤에도 끝까지 조회
+        Assert.Equal(6, provider.Asked.Count);                 // 실패 뒤에도 끝까지 조회
         Assert.Equal(["KOSDAQ"], errors);
         Assert.Equal(2650m, store.Get("KOSPI")!.Value);
         Assert.Equal(870m, store.Get("KOSDAQ")!.Value);        // 직전 값 유지

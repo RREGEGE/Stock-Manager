@@ -238,6 +238,10 @@ namespace Portfolio.Data.Migrations
                         .HasMaxLength(12)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("EnglishName")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Market")
                         .IsRequired()
                         .HasMaxLength(20)

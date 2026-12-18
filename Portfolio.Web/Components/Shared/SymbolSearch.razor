@@ -17,7 +17,17 @@
                 <li>
                     <button type="button" class="result @(SelectedCode == symbol.SymbolCode ? "selected" : "")"
                             @onclick="() => Select(symbol)">
-                        <span class="result-name">@symbol.SymbolName <span class="result-code">@symbol.SymbolCode</span></span>
+                        <span class="result-name">@symbol.SymbolName <span class="result-code">@symbol.SymbolCode</span>
+                            @if (symbol.IsUs)
+                            {
+                                @* 미국 종목 (F-17): 거래소와, 한글 이름과 다를 때 영문 이름 *@
+                                <span class="result-market">@T.F("미국 · {0}", T[UsMarkets.KoreanName(symbol.Market)])</span>
+                                @if (symbol.EnglishName is { } english && english != symbol.SymbolName)
+                                {
+                                    <span class="result-english">@english</span>
+                                }
+                            }
+                        </span>
                         <span class="result-state">@T[held ? HeldLabel : NewLabel]</span>
                     </button>
                 </li>
@@ -37,6 +47,8 @@
     // 결과 오른쪽의 표시. 종목 추가 화면은 '보유 중 · 수정 / 신규', 종목 정보 화면은 '보유 중 / (없음)'
     [Parameter] public string HeldLabel { get; set; } = "보유 중 · 수정";
     [Parameter] public string NewLabel { get; set; } = "신규";
+    // 미국 종목도 찾는다 (종목 검색 화면, F-17). 보유 종목 입력은 국내 종목만 찾는다.
+    [Parameter] public bool IncludeUs { get; set; }
 
     private string _query = "";          // 검색에 쓰는 현재 입력값
     private string _inputValue = "";     // 서버가 입력창에 써 넣은 값 (수정 버튼·초기화 때만 바뀜)
@@ -73,7 +85,7 @@
     private async Task SearchAsync()
     {
         string query = _query;
-        var results = await Portfolio.SearchSymbolsAsync(query);
+        var results = await Portfolio.SearchSymbolsAsync(query, IncludeUs);
         if (query != _query) return;   // 더 늦게 입력한 검색어가 있으면 버린다
         _results = results;
         _searched = query.Trim().Length > 0;

@@ -75,14 +75,15 @@ public sealed partial class Loc
         ["시장 지표"] = "Market indicators",
         ["코스피"] = "KOSPI",
         ["코스닥"] = "KOSDAQ",
-        ["나스닥"] = "NASDAQ",
+        ["나스닥 종합"] = "NASDAQ Composite",
+        ["나스닥 100"] = "NASDAQ 100",
         ["원/달러 환율"] = "USD/KRW",
         ["받아오는 중"] = "Loading",
         ["상승"] = "Up",
         ["하락"] = "Down",
         ["보합"] = "Unchanged",
-        ["KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥·원/달러 환율이 여기에 표시됩니다."] =
-            "KOSPI, KOSDAQ, S&P 500, NASDAQ and USD/KRW appear here once a KIS app key is set.",
+        ["KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥 종합·나스닥 100·원/달러 환율이 여기에 표시됩니다."] =
+            "KOSPI, KOSDAQ, S&P 500, NASDAQ Composite, NASDAQ 100 and USD/KRW appear here once a KIS app key is set.",
 
         // 시세 안내
         ["현재가를 받아오지 못하고 있습니다."] = "Prices are not being received.",
@@ -259,6 +260,16 @@ public sealed partial class Loc
         ["기준일"] = "Record date",
         ["지급일"] = "Pay date",
         ["주당 배당금"] = "Per share",
+
+        // 미국 종목 (F-17)
+        ["미국 · {0}"] = "US · {0}",
+        ["나스닥"] = "NASDAQ",
+        ["뉴욕"] = "NYSE",
+        ["아멕스"] = "AMEX",
+        ["(약 {0})"] = "(about {0})",
+        [" · 환율 {0} 적용"] = " · at {0} per dollar",
+        ["미국 종목은 아직 보유 종목으로 추가할 수 없습니다. 검색과 시세 보기만 됩니다."] =
+            "US stocks cannot be added to holdings yet. You can only search for them and view their prices.",
 
         // 리밸런싱·추가매수
         ["추가매수"] = "Buy only",

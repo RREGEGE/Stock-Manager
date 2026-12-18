@@ -82,6 +82,21 @@ public sealed class KisClient(
         return KisResponseParser.ParseStockDetail(doc.RootElement, symbolCode, _clock.GetUtcNow());
     }
 
+    // 미국 종목 정보 (F-17): 해외주식 현재가 상세. 거래소 코드는 NAS/NYS/AMS.
+    public const string UsPriceDetailPath = "/uapi/overseas-price/v1/quotations/price-detail";
+    public const string UsPriceDetailTrId = "HHDFS76200200";
+
+    public async Task<StockDetail?> GetUsStockDetailAsync(string exchange, string symbol, CancellationToken ct = default)
+    {
+        using var doc = await GetAsync(UsPriceDetailPath, UsPriceDetailTrId,
+        [
+            new("AUTH", ""),
+            new("EXCD", exchange),
+            new("SYMB", symbol),
+        ], ct);
+        return KisResponseParser.ParseUsStockDetail(doc.RootElement, symbol, UsMarkets.KoreanName(exchange), _clock.GetUtcNow());
+    }
+
     // 배당 이력 (F-16): 예탁원 배당일정. 주식 배당과 ETF 분배금이 모두 나온다.
     public const string DividendPath = "/uapi/domestic-stock/v1/ksdinfo/dividend";
     public const string DividendTrId = "HHKDB669102C0";
@@ -279,6 +294,33 @@ public static class KisResponseParser
             result.Add(new DividendRecord(symbolCode, record, pay, perShare, Str(r, "divi_kind").Trim()));
         }
         return result.OrderByDescending(r => r.RecordDate).ToList();
+    }
+
+    // 미국 종목 정보: output 객체. 항목 이름은 실제 응답으로 확인했다 (2026-12-18, 애플).
+    //   last 현재가, base 전일 종가, open/high/low, tvol 거래량, h52p/h52d·l52p/l52d 52주 최고·최저,
+    //   perx/pbrx/epsx, tomv 시가총액(달러), e_icod 업종, t_xprc 원화 환산가, t_rate 적용 환율.
+    // 전일 대비는 응답에 달러 값이 없어 현재가 − 전일 종가로 계산한다. 상·하한가는 미국 시장에 없어 0으로 둔다.
+    public static StockDetail? ParseUsStockDetail(JsonElement root, string symbol, string market, DateTimeOffset fetchedAt)
+    {
+        if (!root.TryGetProperty("output", out var o) || o.ValueKind != JsonValueKind.Object) return null;
+        decimal price = Num(o, "last");
+        if (price <= 0) return null;
+        decimal prev = Num(o, "base");
+        decimal change = prev > 0 ? price - prev : 0m;
+        return new StockDetail(
+            symbol, price, change, prev > 0 ? change / prev : 0m, prev,
+            Open: Num(o, "open"), High: Num(o, "high"), Low: Num(o, "low"),
+            Volume: (long)Num(o, "tvol"),
+            UpperLimit: 0m, LowerLimit: 0m,
+            MarketCap: Positive(Num(o, "tomv")),
+            Per: Positive(Num(o, "perx")), Pbr: Positive(Num(o, "pbrx")), Eps: NonZero(Num(o, "epsx")),
+            Week52High: Positive(Num(o, "h52p")), Week52HighDate: Date(o, "h52d"),
+            Week52Low: Positive(Num(o, "l52p")), Week52LowDate: Date(o, "l52d"),
+            Market: market, Sector: Str(o, "e_icod").Trim(),
+            FetchedAt: fetchedAt,
+            Currency: Str(o, "curr") is { Length: > 0 } curr ? curr : "USD",
+            KrwPrice: Positive(Num(o, "t_xprc")),
+            FxRate: Positive(Num(o, "t_rate")));
     }
 
     private static decimal? Positive(decimal value) => value > 0 ? value : null;

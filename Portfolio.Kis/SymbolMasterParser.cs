@@ -63,4 +63,21 @@ public static class SymbolMasterParser
         }
         return Cp949.GetString(field[..len]).Trim();
     }
+
+    // 미국 종목 목록 파일(NASMST.COD, NYSMST.COD, AMSMST.COD, F-17). cp949, 탭으로 나뉜 24칸.
+    // 쓰는 칸: 2 거래소 코드(NAS/NYS/AMS), 4 티커, 6 한글 이름, 7 영문 이름, 8 구분(2 주식, 3 ETF).
+    // 실제 파일로 확인했다 (2026-12-18). 티커에는 BRK/B처럼 빗금이 들어간 것도 있다.
+    public static IReadOnlyList<SymbolInfo> ParseUs(ReadOnlySpan<byte> content)
+    {
+        var result = new List<SymbolInfo>();
+        foreach (string line in Cp949.GetString(content).Split('\n'))
+        {
+            string[] f = line.TrimEnd('\r').Split('\t');
+            if (f.Length < 9 || !UsMarkets.IsUs(f[2]) || f[8] is not ("2" or "3")) continue;
+            string code = f[4].Trim(), korean = f[6].Trim(), english = f[7].Trim();
+            if (code.Length is 0 or > 12) continue;
+            result.Add(new SymbolInfo(code, korean.Length > 0 ? korean : english, f[2], english.Length > 0 ? english : null));
+        }
+        return result;
+    }
 }

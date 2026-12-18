@@ -278,7 +278,7 @@ public class StockPageTests : UiTestBase
 
     private sealed class ScriptedDetails(Func<string, StockDetail?> respond) : IStockDetailProvider
     {
-        public Task<StockDetail?> GetAsync(string symbolCode, CancellationToken ct = default) => Task.FromResult(respond(symbolCode));
+        public Task<StockDetail?> GetAsync(string symbolCode, string? market = null, CancellationToken ct = default) => Task.FromResult(respond(symbolCode));
     }
 
     [Fact]
@@ -337,7 +337,7 @@ public class StockPageWithoutKeyTests : UiTestBase
 
     private sealed class KeylessDetails : IStockDetailProvider
     {
-        public Task<StockDetail?> GetAsync(string symbolCode, CancellationToken ct = default) => Task.FromResult<StockDetail?>(null);
+        public Task<StockDetail?> GetAsync(string symbolCode, string? market = null, CancellationToken ct = default) => Task.FromResult<StockDetail?>(null);
     }
 
     [Fact]

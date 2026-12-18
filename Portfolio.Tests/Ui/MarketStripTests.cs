@@ -14,7 +14,7 @@ public class MarketStripTests : UiTestBase
             .RefreshAsync(MarketIndicators.All);
 
     [Fact]
-    public async Task 다섯_지표의_값과_전일_대비를_보여_준다()
+    public async Task 여섯_지표의_값과_전일_대비를_보여_준다()
     {
         await FillAsync();
 
@@ -25,11 +25,12 @@ public class MarketStripTests : UiTestBase
             "코스피 2,650.12 ▲ 상승 12.34 (+0.47%)",
             "코스닥 870.45 ▼ 하락 3.21 (-0.37%)",
             "S&P 500 5,750.80 ▲ 상승 28.15 (+0.49%)",
-            "나스닥 18,920.33 ▼ 하락 45.60 (-0.24%)",
+            "나스닥 종합 18,920.33 ▼ 하락 45.60 (-0.24%)",
+            "나스닥 100 21,034.50 ▲ 상승 120.75 (+0.58%)",
             "원/달러 환율 1,385.50 ▲ 상승 2.50 (+0.18%)",
         ], cut.FindAll(".market-item").Select(Cells));
         // 오르면 빨강(up), 내리면 파랑(down)
-        Assert.Equal(["up", "down", "up", "down", "up"],
+        Assert.Equal(["up", "down", "up", "down", "up", "up"],
             cut.FindAll(".market-change").Select(c => c.ClassList.Last()));
     }
 
@@ -38,7 +39,7 @@ public class MarketStripTests : UiTestBase
     {
         var cut = Render<MarketStrip>();
 
-        Assert.Equal(5, cut.FindAll(".market-item").Count);
+        Assert.Equal(6, cut.FindAll(".market-item").Count);
         Assert.All(cut.FindAll(".market-item"), item => Assert.Contains("받아오는 중", item.TextContent));
     }
 
@@ -75,7 +76,7 @@ public class MarketStripWithoutKeyTests : UiTestBase
         var cut = Render<MarketStrip>();
 
         Assert.Empty(cut.FindAll(".market-item"));
-        Assert.Equal("KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥·원/달러 환율이 여기에 표시됩니다.",
+        Assert.Equal("KIS 앱키를 넣으면 코스피·코스닥·S&P 500·나스닥 종합·나스닥 100·원/달러 환율이 여기에 표시됩니다.",
             Text(cut.Find(".market-empty")));
     }
 }
